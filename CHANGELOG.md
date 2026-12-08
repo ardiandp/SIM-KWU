@@ -32,3 +32,10 @@
 - Menambahkan generator voucher unik, penugasan peserta, pembatalan voucher, dan export CSV.
 - Menambahkan wizard import CSV dengan staging, mapping, preview, validasi, partial import, dan konfirmasi commit.
 - Menambahkan template CSV dan perlindungan leading-zero untuk NIK/rekening sebagai teks.
+
+## 1.5 — Fase 5 Honorarium
+- Menambahkan kolom `calculation_basis` pada `honorarium_rates` serta tabel `honorarium_transactions`, `honorarium_adjustments`, dan `honorarium_status_histories`.
+- Menambahkan permission `honorarium.view` untuk Viewer/Pimpinan dan `honorarium.manage` untuk Admin Keuangan/Super Admin serta masking data identitas/rekening sensitif.
+- Mengimplementasikan generator transaksi honorarium dari penugasan panitia dan instruktur kegiatan dengan snapshot tarif yang tidak berubah saat master tarif diperbarui.
+- Mengimplementasikan perhitungan bruto fleksibel (`per_jp`, `per_day`, `per_activity`, `manual`), input/verifikasi manual PPh 21 tanpa hardcode, dan penyesuaian nilai dengan alasan wajib serta audit trail.
+- Mengimplementasikan tracking status pengajuan (`Draft`, `Diperiksa`, `Proses Pengajuan`, `Sudah Diajukan`, `Selesai`, `Ditolak/Dikembalikan`) beserta nomor referensi, rekap layar, export CSV yang merekonsiliasi dengan total layar, serta unit/functional test (`tests/honorarium_test.php`).

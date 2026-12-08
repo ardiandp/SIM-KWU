@@ -39,6 +39,7 @@ try {
         'activities', 'activity_pics', 'activity_committees', 'activity_instructors',
         'participants', 'vouchers', 'import_batches', 'import_row_errors',
         'import_mapping_templates', 'import_staging_rows',
+        'honorarium_transactions', 'honorarium_adjustments', 'honorarium_status_histories',
     ] as $table) {
         $pdo->query('SELECT 1 FROM ' . $table . ' LIMIT 1');
     }
@@ -46,6 +47,7 @@ try {
     $requiredPermissions = [
         'master.manage', 'person_accounts.manage', 'banks.manage',
         'rates.manage', 'people.sensitive.view', 'activities.manage', 'participants.manage',
+        'honorarium.view', 'honorarium.manage',
     ];
     foreach ($requiredPermissions as $slug) {
         $stmt = $pdo->prepare('SELECT COUNT(*) FROM permissions WHERE slug = ?');

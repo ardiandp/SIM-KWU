@@ -15,6 +15,9 @@
   <?php if (hasPermission('participants.manage')): ?>
     <a href="<?= e(baseUrl('modules/participants/index.php')) ?>">Peserta & Voucher</a>
   <?php endif; ?>
+  <?php if (hasPermission('honorarium.view') || hasPermission('honorarium.manage')): ?>
+    <a href="<?= e(baseUrl('modules/honorarium/index.php')) ?>">Honorarium</a>
+  <?php endif; ?>
   <?php if (hasPermission('banks.manage')): ?>
     <a href="<?= e(baseUrl('modules/master/index.php?entity=banks')) ?>">Bank</a>
   <?php endif; ?>

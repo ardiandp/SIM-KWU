@@ -19,7 +19,7 @@ Menyediakan sumber data referensi yang dapat digunakan ulang oleh berbagai kegia
 - `people`: full_name, nik, npwp, phone, email, address, notes, is_active. NIK/NPWP string dan boleh null.
 - `person_bank_accounts`: person_id, bank_id, account_number (string), account_name, is_primary, is_active. Batasi akses.
 - `banks`: name, code, is_active.
-- `honorarium_rates`: role_type (committee/instructor), program_id opsional, jp_min/jp_max opsional, unit_rate, effective_from/effective_to, notes, is_active. Struktur dapat disesuaikan setelah kebijakan tarif dipastikan.
+- `honorarium_rates`: role_type (committee/instructor), calculation_basis (`per_jp`/`per_day`/`per_activity`), program_id opsional, jp_min/jp_max opsional, unit_rate, effective_from/effective_to, notes, is_active. Struktur diperluas di Fase 5 untuk mendukung basis perhitungan fleksibel.
 
 ## Kebutuhan Fungsional
 - CRUD dengan validasi, pencarian, pagination, filter aktif/nonaktif.

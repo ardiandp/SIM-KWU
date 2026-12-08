@@ -259,7 +259,9 @@ require dirname(dirname(__DIR__)) . '/includes/header.php';
 <?php elseif($tab==='schedule'): ?><div class="card"><h3>Jadwal</h3><p><?=e($row['start_date'])?> s.d. <?=e($row['end_date'])?></p></div>
 <?php elseif($tab==='participants'): ?><div class="card"><h3>Peserta</h3><p><a class="button" href="<?=e(baseUrl('modules/participants/index.php'))?>?activity_id=<?=$row['id']?>">Kelola Peserta Kegiatan</a></p></div>
 <?php elseif($tab==='documents'): ?><div class="card"><h3>Dokumen</h3><p>Placeholder untuk Fase 6.</p></div>
-<?php else:
+<?php else: ?>
+<?php if(hasPermission('honorarium.view') || hasPermission('honorarium.manage')): ?><div class="card"><a class="button" href="<?=e(baseUrl('modules/honorarium/index.php'))?>?activity_id=<?=$row['id']?>">Lihat / Generate Honorarium Kegiatan</a></div><?php endif; ?>
+<?php
 $pics=$pdo->prepare('SELECT p.full_name,x.assignment_notes FROM activity_pics x JOIN people p ON p.id=x.person_id WHERE x.activity_id=?');$pics->execute([$row['id']]);
 $comm=$pdo->prepare('SELECT p.full_name,c.role_title FROM activity_committees c JOIN people p ON p.id=c.person_id WHERE c.activity_id=?');$comm->execute([$row['id']]);
 $ins=$pdo->prepare('SELECT p.full_name,i.start_date,i.end_date FROM activity_instructors i JOIN people p ON p.id=i.person_id WHERE i.activity_id=?');$ins->execute([$row['id']]);?>

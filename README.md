@@ -48,6 +48,15 @@ mysql -u root -p < database/seed_participants_vouchers.sql
 Fase 4 mendukung input peserta, generator voucher, staging/preview/konfirmasi CSV, export CSV, serta template CSV contoh.
 Untuk XLSX, gunakan file CSV dahulu; format XLSX memerlukan PhpSpreadsheet dan persetujuan dependency terpisah.
 
+Untuk Fase 5, jalankan migration dan seed honorarium sintetis:
+
+```powershell
+mysql -u root -p < database/migrations/005_honorarium.sql
+mysql -u root -p < database/seed_honorarium.sql
+```
+
+Fase 5 mendukung generate honorarium dari penugasan kegiatan, basis perhitungan fleksibel (`per_jp`, `per_day`, `per_activity`, `manual`), verifikasi manual PPh 21, penyesuaian nilai beralasan dengan audit trail, tracking status pengajuan, rekap, export CSV, serta pengujian di `php tests/honorarium_test.php`.
+
 4. Aktifkan akun admin awal:
 
 ```powershell

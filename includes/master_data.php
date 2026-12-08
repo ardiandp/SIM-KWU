@@ -67,9 +67,10 @@ function masterEntities(): array
         'rates' => [
             'label' => 'Tarif', 'title' => 'Tarif Honorarium',
             'permission' => 'rates.manage', 'table' => 'honorarium_rates',
-            'search_columns' => ['role_type', 'notes'],
+            'search_columns' => ['role_type', 'calculation_basis', 'notes'],
             'fields' => [
                 'role_type' => ['label' => 'Jenis Peran', 'type' => 'select', 'required' => true, 'options' => ['committee' => 'Panitia', 'instructor' => 'Instruktur']],
+                'calculation_basis' => ['label' => 'Basis Perhitungan', 'type' => 'select', 'required' => true, 'options' => ['per_jp' => 'Per JP', 'per_day' => 'Per Hari', 'per_activity' => 'Per Kegiatan']],
                 'program_id' => ['label' => 'Program', 'type' => 'program_select'],
                 'jp_min' => ['label' => 'JP Minimum', 'type' => 'number'],
                 'jp_max' => ['label' => 'JP Maksimum', 'type' => 'number'],
@@ -91,6 +92,11 @@ function masterEntity(string $slug): ?array
 function masterDisplayName(string $slug, array $row): string
 {
     if ($slug === 'people') return (string) ($row['full_name'] ?? '');
-    if ($slug === 'rates') return ucfirst((string) ($row['role_type'] ?? ''));
+    if ($slug === 'rates') {
+        $roleLabel = ($row['role_type'] ?? '') === 'committee' ? 'Panitia' : 'Instruktur';
+        $basis = (string) ($row['calculation_basis'] ?? 'per_jp');
+        $rate = number_format((float) ($row['unit_rate'] ?? 0), 0, ',', '.');
+        return $roleLabel . ' [' . $basis . '] - Rp ' . $rate;
+    }
     return (string) ($row['name'] ?? $row['code'] ?? '');
 }

@@ -7,9 +7,16 @@ Menghitung honorarium panitia dan instruktur secara otomatis, menyediakan penyes
 Data panitia memuat program, organisasi, nama, NIK, NPWP, rekening, bank, JP, tanggal, jumlah panitia, harga satuan, jumlah, dan PPh 21. Data instruktur memuat PIC BPKK/BBPKK, lokasi, organisasi, nama instruktur, JP, tanggal mulai/selesai, identitas, rekening, jumlah instruktur, harga satuan, jumlah, PPh 21, jumlah diterima, status pengajuan, dan catatan tambahan.
 
 ## Entitas
-- `honorarium_transactions`: activity_id, person_id, role_type, jp, quantity, unit_rate, gross_amount, tax_amount, net_amount, calculation_method, status, submitted_reference, notes, created_by.
+- `honorarium_rates` (perluasan dari Fase 2): tambah `calculation_basis` (`per_jp`, `per_day`, `per_activity`).
+- `honorarium_transactions`: activity_id, person_id, role_type, source_assignment_type, source_assignment_id, rate_id, days, jp, quantity, unit_rate, gross_amount, tax_amount, tax_verified_manual, tax_notes, net_amount, calculation_method (`per_jp`, `per_day`, `per_activity`, `manual`), status, submitted_reference, notes, is_archived, created_by.
 - `honorarium_adjustments`: transaction_id, field_name, old_value, new_value, reason, adjusted_by, adjusted_at.
-- `honorarium_status_histories`: transaction_id, old_status, new_status, notes, changed_by, changed_at.
+- `honorarium_status_histories`: transaction_id, old_status, new_status, reference_no, notes, changed_by, changed_at.
+
+## Keputusan Bisnis Disepakati
+1. **Basis perhitungan tarif:** Fleksibel per tarif/konfigurasi (`per_jp`: `jp × unit_rate × quantity`, `per_day`: `days × unit_rate × quantity`, `per_activity`: `unit_rate × quantity`, dan `manual`).
+2. **Arti kuantitas (`quantity`):** Pengali transaksi per orang (default `1` per penugasan orang, dapat diubah).
+3. **Kebijakan PPh 21:** Belum ditetapkan — input & verifikasi manual oleh Admin Keuangan (tanpa persentase hardcode), disertai status verifikasi manual dan catatan pajak.
+4. **Status pengajuan & referensi:** `Draft`, `Diperiksa`, `Proses Pengajuan`, `Sudah Diajukan`, `Selesai`, `Ditolak/Dikembalikan` + `submitted_reference` (mis. nomor SIKU/SPM) dan riwayat perubahan status.
 
 ## Aturan Perhitungan
 - Rumus dasar bruto yang diusulkan: JP × tarif per JP × jumlah orang, hanya jika tarif memang didefinisikan per JP. Jika tarif pada kebijakan merupakan tarif per kegiatan atau skema lain, rumus harus disesuaikan.

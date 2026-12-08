@@ -57,6 +57,21 @@ mysql -u root -p < database/seed_honorarium.sql
 
 Fase 5 mendukung generate honorarium dari penugasan kegiatan, basis perhitungan fleksibel (`per_jp`, `per_day`, `per_activity`, `manual`), verifikasi manual PPh 21, penyesuaian nilai beralasan dengan audit trail, tracking status pengajuan, rekap, export CSV, serta pengujian di `php tests/honorarium_test.php`.
 
+Untuk Fase 6, jalankan migration dan seed dokumen/sertifikat sintetis:
+
+```powershell
+mysql -u root -p < database/migrations/006_documents_reports.sql
+mysql -u root -p < database/seed_documents_reports.sql
+```
+
+Fase 6 menyediakan manajemen tautan dokumen & sertifikat kegiatan, 7 laporan operasional/keuangan beserta export CSV, import historis & rekonsiliasi workbook (`modules/reports/historical_import.php`), serta uji end-to-end di `php tests/e2e_test.php`.
+
+Restore backup dapat diuji dengan:
+
+```powershell
+mysql -u root -p sim_kwu < database_backup.sql
+```
+
 4. Aktifkan akun admin awal:
 
 ```powershell

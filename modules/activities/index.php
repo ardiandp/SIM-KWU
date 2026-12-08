@@ -258,7 +258,15 @@ require dirname(dirname(__DIR__)) . '/includes/header.php';
 <form method="post"><?=csrfField()?><input type="hidden" name="action" value="status"><input type="hidden" name="id" value="<?=$row['id']?>"><label>Ubah Status</label><select name="status"><?php foreach($statuses as $s): ?><option<?php echo $row['status']===$s?' selected':''; ?>><?=e($s)?></option><?php endforeach;?></select><button type="submit">Simpan Status</button></form></div>
 <?php elseif($tab==='schedule'): ?><div class="card"><h3>Jadwal</h3><p><?=e($row['start_date'])?> s.d. <?=e($row['end_date'])?></p></div>
 <?php elseif($tab==='participants'): ?><div class="card"><h3>Peserta</h3><p><a class="button" href="<?=e(baseUrl('modules/participants/index.php'))?>?activity_id=<?=$row['id']?>">Kelola Peserta Kegiatan</a></p></div>
-<?php elseif($tab==='documents'): ?><div class="card"><h3>Dokumen</h3><p>Placeholder untuk Fase 6.</p></div>
+<?php elseif($tab==='documents'):
+$actDocs=$pdo->prepare('SELECT title,document_type,url FROM activity_documents WHERE activity_id=? ORDER BY created_at DESC');$actDocs->execute([$row['id']]);
+$actCerts=$pdo->prepare('SELECT certificate_url,certificate_date FROM activity_certificates WHERE activity_id=? ORDER BY created_at DESC');$actCerts->execute([$row['id']]);
+?>
+<div class="card"><h3>Dokumen &amp; Sertifikat</h3>
+<p><strong>Dokumen:</strong></p><ul><?php foreach($actDocs as $d):?><li><?=e($d['title'])?> (<?=e($d['document_type'])?>) — <a href="<?=e($d['url'])?>" target="_blank" rel="noopener noreferrer"><?=e($d['url'])?></a></li><?php endforeach;?><?php if(!$actDocs->rowCount()):?><li>Belum ada dokumen.</li><?php endif;?></ul>
+<p><strong>Sertifikat:</strong></p><ul><?php foreach($actCerts as $c):?><li><a href="<?=e($c['certificate_url'])?>" target="_blank" rel="noopener noreferrer"><?=e($c['certificate_url'])?></a> (<?=e($c['certificate_date']?:'-')?>)</li><?php endforeach;?><?php if(!$actCerts->rowCount()):?><li>Belum ada sertifikat.</li><?php endif;?></ul>
+<?php if(hasPermission('documents.view')||hasPermission('documents.manage')): ?><a class="button" href="<?=e(baseUrl('modules/documents/index.php'))?>?activity_id=<?=$row['id']?>">Kelola Dokumen &amp; Sertifikat</a><?php endif; ?>
+</div>
 <?php else: ?>
 <?php if(hasPermission('honorarium.view') || hasPermission('honorarium.manage')): ?><div class="card"><a class="button" href="<?=e(baseUrl('modules/honorarium/index.php'))?>?activity_id=<?=$row['id']?>">Lihat / Generate Honorarium Kegiatan</a></div><?php endif; ?>
 <?php

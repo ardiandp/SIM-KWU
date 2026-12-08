@@ -24,7 +24,13 @@
   <?php if (hasPermission('rates.manage')): ?>
     <a href="<?= e(baseUrl('modules/master/index.php?entity=rates')) ?>">Tarif Honorarium</a>
   <?php endif; ?>
+  <?php if (hasPermission('documents.view') || hasPermission('documents.manage')): ?>
+    <a href="<?= e(baseUrl('modules/documents/index.php')) ?>">Dokumen &amp; Sertifikat</a>
+  <?php endif; ?>
   <?php if (hasPermission('reports.view')): ?>
-    <span class="disabled-link">Laporan (Fase 6)</span>
+    <a href="<?= e(baseUrl('modules/reports/index.php')) ?>">Laporan</a>
+  <?php endif; ?>
+  <?php if (hasPermission('documents.manage') || hasPermission('participants.manage') || hasPermission('activities.manage')): ?>
+    <a href="<?= e(baseUrl('modules/reports/historical_import.php')) ?>">Import Historis</a>
   <?php endif; ?>
 </nav>

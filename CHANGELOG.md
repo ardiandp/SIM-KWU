@@ -39,3 +39,10 @@
 - Mengimplementasikan generator transaksi honorarium dari penugasan panitia dan instruktur kegiatan dengan snapshot tarif yang tidak berubah saat master tarif diperbarui.
 - Mengimplementasikan perhitungan bruto fleksibel (`per_jp`, `per_day`, `per_activity`, `manual`), input/verifikasi manual PPh 21 tanpa hardcode, dan penyesuaian nilai dengan alasan wajib serta audit trail.
 - Mengimplementasikan tracking status pengajuan (`Draft`, `Diperiksa`, `Proses Pengajuan`, `Sudah Diajukan`, `Selesai`, `Ditolak/Dikembalikan`) beserta nomor referensi, rekap layar, export CSV yang merekonsiliasi dengan total layar, serta unit/functional test (`tests/honorarium_test.php`).
+
+## 1.6 — Fase 6 Documents, Reports & Final QA
+- Menambahkan tabel `activity_documents`, `activity_certificates`, `historical_import_batches`, dan `historical_import_rows` beserta permission `documents.view` dan `documents.manage`.
+- Mengimplementasikan modul tautan dokumen & sertifikat (`modules/documents/index.php`) dengan validasi skema URL `http`/`https`, link aman `rel="noopener noreferrer"`, serta integrasi tab Dokumen pada detail kegiatan.
+- Mengimplementasikan helper laporan bersama (`includes/reports.php`), halaman laporan (`modules/reports/index.php`), dan export CSV (`modules/reports/export.php`) untuk 7 jenis laporan dengan filter konsisten, pembatasan laporan keuangan, dan masking NIK tanpa `people.sensitive.view`.
+- Mengimplementasikan modul import historis & rekonsiliasi workbook (`includes/historical_import.php`, `modules/reports/historical_import.php`) untuk rekap kegiatan, link sertifikat, data panitia, data instruktur, dan voucher dengan deteksi kehilangan leading zero/presisi numerik Excel.
+- Memperbarui dashboard (`index.php`), sidebar navigasi (`includes/sidebar.php`), serta menambahkan end-to-end & regression test (`tests/e2e_test.php`).

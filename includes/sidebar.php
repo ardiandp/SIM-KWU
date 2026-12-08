@@ -12,6 +12,9 @@
   <?php if (hasPermission('activities.manage')): ?>
     <a href="<?= e(baseUrl('modules/activities/index.php')) ?>">Kegiatan</a>
   <?php endif; ?>
+  <?php if (hasPermission('participants.manage')): ?>
+    <a href="<?= e(baseUrl('modules/participants/index.php')) ?>">Peserta & Voucher</a>
+  <?php endif; ?>
   <?php if (hasPermission('banks.manage')): ?>
     <a href="<?= e(baseUrl('modules/master/index.php?entity=banks')) ?>">Bank</a>
   <?php endif; ?>

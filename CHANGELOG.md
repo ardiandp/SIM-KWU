@@ -25,3 +25,10 @@
 - Menambahkan perubahan status dengan audit log.
 - Menambahkan penugasan banyak person dan peringatan bentrok jadwal yang dapat dikonfirmasi admin.
 - Menambahkan placeholder Peserta dan Dokumen serta seed kegiatan sintetis.
+
+## 1.4 — Fase 4 Participants and Vouchers
+- Menambahkan tabel peserta, voucher, import batch, staging, error baris, dan template mapping.
+- Menambahkan CRUD peserta, pencarian, filter, audit log, dan soft status.
+- Menambahkan generator voucher unik, penugasan peserta, pembatalan voucher, dan export CSV.
+- Menambahkan wizard import CSV dengan staging, mapping, preview, validasi, partial import, dan konfirmasi commit.
+- Menambahkan template CSV dan perlindungan leading-zero untuk NIK/rekening sebagai teks.

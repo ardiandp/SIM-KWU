@@ -38,6 +38,16 @@ mysql -u root -p < database/migrations/003_activities.sql
 mysql -u root -p < database/seed_activities.sql
 ```
 
+Untuk Fase 4, jalankan migration dan seed peserta/voucher sintetis:
+
+```powershell
+mysql -u root -p < database/migrations/004_participants_vouchers.sql
+mysql -u root -p < database/seed_participants_vouchers.sql
+```
+
+Fase 4 mendukung input peserta, generator voucher, staging/preview/konfirmasi CSV, export CSV, serta template CSV contoh.
+Untuk XLSX, gunakan file CSV dahulu; format XLSX memerlukan PhpSpreadsheet dan persetujuan dependency terpisah.
+
 4. Aktifkan akun admin awal:
 
 ```powershell

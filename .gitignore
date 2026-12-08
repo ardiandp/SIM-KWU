@@ -7,3 +7,4 @@ cookie*.txt
 
 database_backup.sql
 *_backup.sql
+/uploads/

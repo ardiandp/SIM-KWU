@@ -257,7 +257,7 @@ require dirname(dirname(__DIR__)) . '/includes/header.php';
 <div class="card"><p><strong>Program:</strong> <?=e($row['program_name'])?></p><p><strong>Tahap:</strong> <?=e($row['stage']?:'-')?></p><p><strong>JP:</strong> <?=e($row['jp']?:'-')?></p><p><strong>MAK:</strong> <?=e($row['mak_code']?:'-')?></p><p><strong>Organisasi:</strong> <?=e($row['organization_name']?:'-')?></p><p><strong>Lokasi:</strong> <?=e($row['location_name']?:'-')?></p><p><strong>Target:</strong> <?=e($row['participant_target']?:'-')?></p><p><strong>Status:</strong> <?=e($row['status'])?></p>
 <form method="post"><?=csrfField()?><input type="hidden" name="action" value="status"><input type="hidden" name="id" value="<?=$row['id']?>"><label>Ubah Status</label><select name="status"><?php foreach($statuses as $s): ?><option<?php echo $row['status']===$s?' selected':''; ?>><?=e($s)?></option><?php endforeach;?></select><button type="submit">Simpan Status</button></form></div>
 <?php elseif($tab==='schedule'): ?><div class="card"><h3>Jadwal</h3><p><?=e($row['start_date'])?> s.d. <?=e($row['end_date'])?></p></div>
-<?php elseif($tab==='participants'): ?><div class="card"><h3>Peserta</h3><p>Placeholder untuk Fase 4.</p></div>
+<?php elseif($tab==='participants'): ?><div class="card"><h3>Peserta</h3><p><a class="button" href="<?=e(baseUrl('modules/participants/index.php'))?>?activity_id=<?=$row['id']?>">Kelola Peserta Kegiatan</a></p></div>
 <?php elseif($tab==='documents'): ?><div class="card"><h3>Dokumen</h3><p>Placeholder untuk Fase 6.</p></div>
 <?php else:
 $pics=$pdo->prepare('SELECT p.full_name,x.assignment_notes FROM activity_pics x JOIN people p ON p.id=x.person_id WHERE x.activity_id=?');$pics->execute([$row['id']]);

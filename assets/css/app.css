@@ -17,6 +17,7 @@ body { margin:0; font-family:Segoe UI, Arial, sans-serif; color:#1f2937; backgro
 .stat { font-size:28px; font-weight:700; color:var(--blue); }
 label { display:block; font-weight:600; margin-bottom:6px; }
 input, select { width:100%; padding:10px; border:1px solid #bcc8d4; border-radius:5px; margin-bottom:14px; }
+textarea { width:100%; min-height:90px; padding:10px; border:1px solid #bcc8d4; border-radius:5px; margin-bottom:14px; }
 button, .button { border:0; border-radius:5px; background:var(--blue); color:#fff; padding:9px 14px; text-decoration:none; cursor:pointer; }
 .link-button { background:none; color:var(--blue); padding:0; }
 .alert { border-radius:6px; padding:10px 12px; margin-bottom:14px; }

@@ -24,6 +24,12 @@ Fase 1 - Foundation. Fungsi CRUD master data, program, peserta, honorarium, dan 
 mysql -u root -p < database/schema.sql
 mysql -u root -p < database/seed.sql
 ```
+Untuk Fase 2, jalankan migration dan seed dummy sintetis:
+
+```powershell
+mysql -u root -p < database/migrations/002_master_data.sql
+mysql -u root -p < database/seed_master_data.sql
+```
 
 4. Aktifkan akun admin awal:
 

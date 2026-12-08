@@ -33,6 +33,25 @@ try {
         $failures[] = 'Seed permission belum lengkap.';
     }
 
+    foreach ([
+        'programs', 'organizations', 'locations', 'people',
+        'banks', 'person_bank_accounts', 'honorarium_rates',
+    ] as $table) {
+        $pdo->query('SELECT 1 FROM ' . $table . ' LIMIT 1');
+    }
+
+    $requiredPermissions = [
+        'master.manage', 'person_accounts.manage', 'banks.manage',
+        'rates.manage', 'people.sensitive.view',
+    ];
+    foreach ($requiredPermissions as $slug) {
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM permissions WHERE slug = ?');
+        $stmt->execute([$slug]);
+        if ((int) $stmt->fetchColumn() !== 1) {
+            $failures[] = 'Permission master tidak ditemukan: ' . $slug;
+        }
+    }
+
     $hash = password_hash('smoke-test-password', PASSWORD_DEFAULT);
     if (!password_verify('smoke-test-password', $hash)) {
         $failures[] = 'password_hash/password_verify tidak berfungsi.';

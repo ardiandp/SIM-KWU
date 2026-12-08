@@ -11,3 +11,10 @@
 - Mengimplementasikan login, logout, session aman, CSRF, permission server-side, dan pembatasan percobaan login.
 - Menambahkan layout AdminLTE 4 existing, dashboard placeholder, dan pengelolaan pengguna dasar.
 - Menambahkan README setup, script aktivasi admin, smoke test, dan prosedur backup.
+
+## 1.2 — Fase 2 Master Data
+- Menambahkan migration dan tabel program, organisasi, lokasi, person, bank, rekening person, dan tarif honorarium.
+- Menambahkan CRUD master dengan pencarian, pagination, filter status, validasi, soft deactivate, dan audit log.
+- Menambahkan dukungan NIK/NPWP/rekening sebagai string serta satu rekening utama per person.
+- Membatasi master bank, tarif, dan rekening person dengan permission server-side.
+- Menambahkan seed data sintetis dan smoke test tabel master.

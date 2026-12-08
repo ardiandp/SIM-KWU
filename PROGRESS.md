@@ -5,7 +5,7 @@
 - [x] Struktur PRD master dan fase disusun.
 - [x] Fase 1 — Foundation.
 - [x] Fase 2 — Master Data.
-- [ ] Fase 3 — Program & Activity.
+- [x] Fase 3 — Program & Activity.
 - [ ] Fase 4 — Participants & Vouchers.
 - [ ] Fase 5 — Honorarium.
 - [ ] Fase 6 — Documents & Reports.

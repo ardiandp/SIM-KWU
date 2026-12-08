@@ -31,6 +31,13 @@ mysql -u root -p < database/migrations/002_master_data.sql
 mysql -u root -p < database/seed_master_data.sql
 ```
 
+Untuk Fase 3, jalankan migration dan seed kegiatan sintetis:
+
+```powershell
+mysql -u root -p < database/migrations/003_activities.sql
+mysql -u root -p < database/seed_activities.sql
+```
+
 4. Aktifkan akun admin awal:
 
 ```powershell

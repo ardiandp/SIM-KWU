@@ -18,3 +18,10 @@
 - Menambahkan dukungan NIK/NPWP/rekening sebagai string serta satu rekening utama per person.
 - Membatasi master bank, tarif, dan rekening person dengan permission server-side.
 - Menambahkan seed data sintetis dan smoke test tabel master.
+
+## 1.3 — Fase 3 Program and Activity
+- Menambahkan tabel kegiatan, PIC, panitia, dan instruktur beserta foreign key.
+- Menambahkan CRUD kegiatan, filter tanggal/program/tahap/organisasi/lokasi/status, dan detail bertab.
+- Menambahkan perubahan status dengan audit log.
+- Menambahkan penugasan banyak person dan peringatan bentrok jadwal yang dapat dikonfirmasi admin.
+- Menambahkan placeholder Peserta dan Dokumen serta seed kegiatan sintetis.

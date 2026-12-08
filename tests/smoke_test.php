@@ -36,13 +36,14 @@ try {
     foreach ([
         'programs', 'organizations', 'locations', 'people',
         'banks', 'person_bank_accounts', 'honorarium_rates',
+        'activities', 'activity_pics', 'activity_committees', 'activity_instructors',
     ] as $table) {
         $pdo->query('SELECT 1 FROM ' . $table . ' LIMIT 1');
     }
 
     $requiredPermissions = [
         'master.manage', 'person_accounts.manage', 'banks.manage',
-        'rates.manage', 'people.sensitive.view',
+        'rates.manage', 'people.sensitive.view', 'activities.manage',
     ];
     foreach ($requiredPermissions as $slug) {
         $stmt = $pdo->prepare('SELECT COUNT(*) FROM permissions WHERE slug = ?');

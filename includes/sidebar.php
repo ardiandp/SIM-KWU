@@ -9,6 +9,9 @@
     <a href="<?= e(baseUrl('modules/master/index.php?entity=locations')) ?>">Lokasi</a>
     <a href="<?= e(baseUrl('modules/master/index.php?entity=people')) ?>">Person</a>
   <?php endif; ?>
+  <?php if (hasPermission('activities.manage')): ?>
+    <a href="<?= e(baseUrl('modules/activities/index.php')) ?>">Kegiatan</a>
+  <?php endif; ?>
   <?php if (hasPermission('banks.manage')): ?>
     <a href="<?= e(baseUrl('modules/master/index.php?entity=banks')) ?>">Bank</a>
   <?php endif; ?>

@@ -1,0 +1,29 @@
+:root { --navy:#17324d; --blue:#2f80ed; --light:#f4f7fb; --border:#d9e2ec; --danger:#b42318; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Segoe UI, Arial, sans-serif; color:#1f2937; background:var(--light); }
+.app-shell { display:flex; min-height:100vh; }
+.sidebar { width:240px; background:var(--navy); color:#fff; padding:18px 12px; }
+.brand { font-size:20px; padding:8px 12px 22px; }
+.sidebar nav { display:flex; flex-direction:column; gap:4px; }
+.sidebar a, .disabled-link { color:#fff; text-decoration:none; padding:10px 12px; border-radius:6px; }
+.sidebar a:hover { background:#244b70; }
+.disabled-link { opacity:.55; }
+.main-content { flex:1; min-width:0; }
+.topbar { height:64px; background:#fff; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 24px; font-weight:600; }
+.topbar-user { display:flex; align-items:center; gap:12px; }
+.content { padding:24px; }
+.card { background:#fff; border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+.stat { font-size:28px; font-weight:700; color:var(--blue); }
+label { display:block; font-weight:600; margin-bottom:6px; }
+input, select { width:100%; padding:10px; border:1px solid #bcc8d4; border-radius:5px; margin-bottom:14px; }
+button, .button { border:0; border-radius:5px; background:var(--blue); color:#fff; padding:9px 14px; text-decoration:none; cursor:pointer; }
+.link-button { background:none; color:var(--blue); padding:0; }
+.alert { border-radius:6px; padding:10px 12px; margin-bottom:14px; }
+.alert-error { background:#fee4e2; color:var(--danger); }
+.alert-success { background:#dcfae6; color:#05603a; }
+.login-page { min-height:100vh; display:grid; place-items:center; }
+.login-card { width:min(420px, calc(100% - 32px)); background:#fff; border:1px solid var(--border); border-radius:8px; padding:24px; }
+table { width:100%; border-collapse:collapse; background:#fff; }
+th, td { text-align:left; border-bottom:1px solid var(--border); padding:10px; }
+@media (max-width:700px) { .sidebar { width:180px; } .topbar { padding:0 12px; } .content { padding:12px; } }

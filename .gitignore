@@ -1,0 +1,9 @@
+/.env
+/config/local.php
+/logs/
+*.log
+cookie*.txt
+.DS_Store
+
+database_backup.sql
+*_backup.sql
